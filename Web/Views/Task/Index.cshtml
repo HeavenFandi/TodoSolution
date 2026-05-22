@@ -1,0 +1,53 @@
+﻿@model List<TodoSolution.DataAccess.Models.TaskItem>
+
+@{
+    ViewData["Title"] = "قائمة المهام - بنية الطبقات";
+}
+
+<div class="container mt-5" style="direction: rtl; text-align: right;">
+    <h1 class="mb-4 text-primary">قائمة المهام اليومية (N-Tier Architecture)</h1>
+
+    <ul class="list-group mb-4" style="max-width: 600px;">
+        @foreach (var task in Model)
+        {
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                    @if (task.IsComplete)
+                    {
+                        <del class="text-muted">@task.Title</del>
+                    }
+                    else
+                    {
+                        <span>@task.Title</span>
+                    }
+                </div>
+                <div class="d-flex gap-2">
+                    @if (!task.IsComplete)
+                    {
+                        <form asp-action="CompleteTask" method="post" class="m-0">
+                            <input type="hidden" name="id" value="@task.Id" />
+                            <button type="submit" class="btn btn-sm btn-success">اكتملت</button>
+                        </form>
+                    }
+                    
+                   <form asp-action="DeleteTask" method="post" class="m-0">
+    <input type="hidden" name="id" value="@task.Id" />
+    <button type="submit" class="btn btn-sm btn-danger">حذف</button>
+</form>
+                </div>
+            </li>
+        }
+    </ul>
+
+    <hr />
+
+    <h3 class="mt-4">إضافة مهمة جديدة</h3>
+    <form asp-action="AddTask" method="post" class="row g-3 align-items-center" style="max-width: 600px;">
+        <div class="col-8">
+            <input type="text" name="title" class="form-control" placeholder="أضف مهمة جديدة..." required />
+        </div>
+        <div class="col-4">
+            <button type="submit" class="btn btn-primary w-100">إضافة</button>
+        </div>
+    </form>
+</div>
