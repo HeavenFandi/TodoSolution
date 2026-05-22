@@ -24,11 +24,26 @@ namespace TodoSolution.Business
         }
 
         public void CompleteTask(int id)
+
         {
             var task = _repository.GetById(id);
             if (task != null)
             {
                 task.IsComplete = true;
+            }
+        }
+        public void DeleteTask(int id)
+        {
+            _repository.Delete(id);
+        }
+
+      
+        public void EditTask(int id, string newTitle)
+        {
+            var task = _repository.GetById(id);
+            if (task != null && !string.IsNullOrWhiteSpace(newTitle))
+            {
+                task.Title = newTitle;
             }
         }
     }

@@ -31,5 +31,19 @@ namespace TodoSolution.Web.Controllers
             _taskService.CompleteTask(id);
             return RedirectToAction("Index");
         }
+        [HttpPost]
+        public IActionResult DeleteTask(int id)
+        {
+            _taskService.DeleteTask(id);
+            return RedirectToAction("Index");
+        }
+
+      
+        [HttpPost]
+        public IActionResult EditTask(int id, string newTitle)
+        {
+            _taskService.EditTask(id, newTitle);
+            return RedirectToAction("Index");
+        }
     }
 }
